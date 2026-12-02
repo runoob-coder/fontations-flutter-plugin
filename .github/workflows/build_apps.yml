@@ -71,7 +71,7 @@ jobs:
           ls -lh dist/fontations_example.apk
       - name: Upload APK
         id: upload-apk
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: fontations-example-android
           path: example/dist/fontations_example.apk
@@ -139,7 +139,7 @@ jobs:
           if (-not $exe) { throw 'Windows executable not found' }
           Compress-Archive -Path (Join-Path $exe.DirectoryName '*') -DestinationPath 'dist\fontations_example-windows.zip' -Force
           Get-Item dist\fontations_example-windows.zip | Select-Object Name, Length
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fontations-example-windows
           path: example/dist/fontations_example-windows.zip
@@ -183,7 +183,7 @@ jobs:
           tar -czf dist/fontations_example-linux.tar.gz \
             -C "$(dirname "$bundle")" bundle
           ls -lh dist/fontations_example-linux.tar.gz
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fontations-example-linux
           path: example/dist/fontations_example-linux.tar.gz
@@ -236,7 +236,7 @@ jobs:
           mkdir -p dist
           (cd build/web && zip -r -q ../../dist/fontations_example-web.zip .)
           ls -lh dist/fontations_example-web.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fontations-example-web
           path: example/dist/fontations_example-web.zip

@@ -211,7 +211,7 @@ jobs:
         with:
           workspaces: rust
       - name: cache wasm-bindgen-cli
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cargo/bin/wasm-bindgen
           key: wasm-bindgen-cli-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock') }}
